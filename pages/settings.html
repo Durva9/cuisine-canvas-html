@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Settings — CuisineCanvas</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    .page-main { max-width: 1000px; margin: 0 auto; padding: 32px 24px 60px; }
+    .settings-layout { display: grid; grid-template-columns: 240px 1fr; gap: 28px; }
+    .sidebar-card { height: fit-content; }
+    .sidebar-avatar { text-align: center; padding: 28px 20px 16px; }
+    .sidebar-avatar .icon-circle { width: 72px; height: 72px; background: var(--gradient-hero); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; margin: 0 auto 12px; }
+    .sidebar-avatar h3 { font-size: 1rem; margin-bottom: 2px; }
+    .sidebar-avatar p { font-size: 0.82rem; color: var(--text-muted); }
+    .sidebar-nav { padding: 0 12px 20px; }
+    .nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: var(--radius); font-size: 0.9rem; font-weight: 500; color: var(--text-muted); transition: var(--transition); cursor: pointer; width: 100%; text-decoration: none; }
+    .nav-item:hover { background: var(--bg-secondary); color: var(--text); }
+    .nav-item.danger { color: #ef4444; }
+    .nav-item.danger:hover { background: rgba(239,68,68,0.08); }
+    .pref-section { margin-bottom: 20px; }
+    .pref-section .card-body { padding-top: 0; }
+    .pref-header { padding: 20px 24px 16px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+    .pref-header h3 { font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 4px; }
+    .pref-header p { font-size: 0.85rem; color: var(--text-muted); }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .save-row { display: flex; justify-content: flex-end; margin-top: 8px; }
+    @media(max-width:768px){ .settings-layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="home.html" class="back-link">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+      Back to Home
+    </a>
+    <div class="logo">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--primary)"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+      Settings
+    </div>
+    <div></div>
+  </div>
+</header>
+
+<main class="page-main">
+  <div class="settings-layout">
+
+    <!-- Sidebar -->
+    <div class="card sidebar-card">
+      <div class="sidebar-avatar">
+        <div class="icon-circle">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" x2="18" y1="17" y2="17"/></svg>
+        </div>
+        <h3>Account Settings</h3>
+      </div>
+      <div class="separator" style="margin:0 16px"></div>
+      <nav class="sidebar-nav" style="margin-top:8px">
+        <a href="profile.html" class="nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Profile
+        </a>
+        <div class="separator"></div>
+        <button class="nav-item danger" onclick="handleLogout()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+          Logout
+        </button>
+      </nav>
+    </div>
+
+    <!-- Preferences -->
+    <div>
+      <!-- Diet Type -->
+      <div class="card pref-section">
+        <div class="pref-header">
+          <h3>Diet Type</h3>
+          <p>Select your dietary preferences for personalized recommendations</p>
+        </div>
+        <div class="card-body">
+          <div class="tag-row" id="dietTags"></div>
+        </div>
+      </div>
+
+      <!-- Avoidances -->
+      <div class="card pref-section">
+        <div class="pref-header">
+          <h3>Avoidances</h3>
+          <p>Ingredients or allergens you want to avoid</p>
+        </div>
+        <div class="card-body">
+          <div class="tag-row" id="avoidanceTags"></div>
+        </div>
+      </div>
+
+      <!-- Dislikes -->
+      <div class="card pref-section">
+        <div class="pref-header">
+          <h3>Dislikes</h3>
+          <p>Food types or flavours you don't enjoy</p>
+        </div>
+        <div class="card-body">
+          <div class="tag-row" id="dislikeTags"></div>
+        </div>
+      </div>
+
+      <!-- Cuisines -->
+      <div class="card pref-section">
+        <div class="pref-header">
+          <h3>Favourite Cuisines</h3>
+          <p>Get more relevant recipe recommendations</p>
+        </div>
+        <div class="card-body">
+          <div class="tag-row" id="cuisineTags"></div>
+        </div>
+      </div>
+
+      <div class="save-row">
+        <button class="btn btn-primary" onclick="savePrefs()">Save Preferences</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="toast-container"></div>
+<script src="../js/utils.js"></script>
+<script>
+  const prefs = Storage.get('prefs', {
+    diet: ['Vegetarian'], avoidances: ['Nuts'], dislikes: ['Spicy Food'], cuisines: ['Italian','Mexican']
+  });
+
+  const tagConfigs = [
+    { id: 'dietTags', key: 'diet', activeClass: 'active', items: ['Vegetarian','Non-Vegetarian','Vegan','Keto','Egg-Free','Dairy-Free','Gluten-Free'] },
+    { id: 'avoidanceTags', key: 'avoidances', activeClass: 'active-danger', items: ['Nuts','Shellfish','Dairy','Eggs','Gluten','Soy','Fish'] },
+    { id: 'dislikeTags', key: 'dislikes', activeClass: 'active-warning', items: ['Spicy Food','Sweet Food','Sour Food','Very Salty','Bitter','Raw Food'] },
+    { id: 'cuisineTags', key: 'cuisines', activeClass: 'active-accent', items: ['Italian','Mexican','Indian','Chinese','Japanese','Thai','Mediterranean','American','French','Korean'] },
+  ];
+
+  tagConfigs.forEach(({ id, key, activeClass, items }) => {
+    const container = document.getElementById(id);
+    items.forEach(item => {
+      const el = document.createElement('span');
+      el.className = `badge ${prefs[key].includes(item) ? activeClass : ''}`;
+      el.textContent = item;
+      el.onclick = () => {
+        const i = prefs[key].indexOf(item);
+        if (i === -1) { prefs[key].push(item); el.classList.add(activeClass); }
+        else { prefs[key].splice(i, 1); el.classList.remove(activeClass); }
+      };
+      container.appendChild(el);
+    });
+  });
+
+  function savePrefs() {
+    Storage.set('prefs', prefs);
+    showToast('Preferences saved!', 'Your settings have been updated.', 'success');
+  }
+
+  function handleLogout() {
+    showToast('Logged out', 'Redirecting...', 'success');
+    setTimeout(() => window.location.href = '../index.html', 1600);
+  }
+</script>
+</body>
+</html>

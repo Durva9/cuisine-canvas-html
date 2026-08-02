@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CuisineCanvas — Discover Amazing Recipes</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('assets/hero-meals.jpg') center/cover no-repeat;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, rgba(26,10,0,0.75) 0%, rgba(61,26,8,0.65) 40%, rgba(42,61,26,0.60) 100%);
+    }
+    .hero-pattern { display: none; }
+    .hero-overlay { display: none; }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 720px;
+      padding: 0 24px;
+      animation: heroReveal 1s ease both;
+    }
+    @keyframes heroReveal {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(232,96,44,0.2);
+      border: 1px solid rgba(232,96,44,0.4);
+      color: #f2845a;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      font-weight: 700;
+      color: white;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .hero h1 em { color: var(--primary-light); font-style: italic; }
+    .hero-desc { color: rgba(255,255,255,0.75); font-size: 1.15rem; max-width: 500px; margin: 0 auto 36px; }
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .hero-btns .btn-primary { padding: 14px 36px; font-size: 1rem; }
+    .btn-hero-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 36px;
+      background: rgba(255,255,255,0.1);
+      color: white;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      border-radius: var(--radius);
+      font-size: 1rem;
+      font-weight: 500;
+      transition: var(--transition);
+      backdrop-filter: blur(4px);
+    }
+    .btn-hero-outline:hover { background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.5); }
+
+    /* Header overlay on hero */
+    .hero-header {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 32px;
+    }
+    .hero-header .logo { color: white; }
+    .hero-header nav { display: flex; gap: 10px; }
+    .btn-white-ghost {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 18px;
+      color: rgba(255,255,255,0.8);
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    .btn-white-ghost:hover { color: white; background: rgba(255,255,255,0.1); }
+
+    /* ===== SCROLL INDICATOR ===== */
+    .scroll-hint {
+      position: absolute;
+      bottom: 32px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.75rem;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ===== FEATURES ===== */
+    .features-section { padding: 100px 24px; }
+    .feature-card {
+      text-align: center;
+      padding: 40px 32px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--gradient-hero);
+      transform: scaleX(0);
+      transition: var(--transition);
+    }
+    .feature-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+    .feature-card:hover::before { transform: scaleX(1); }
+    .feature-icon { 
+      width: 72px; height: 72px;
+      border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+    }
+    .feature-icon.orange { background: rgba(232,96,44,0.12); color: var(--primary); }
+    .feature-icon.green { background: rgba(58,155,92,0.12); color: var(--accent); }
+    .feature-icon.gold { background: rgba(240,180,41,0.12); color: var(--warning); }
+    .feature-card h3 { margin-bottom: 12px; }
+    .feature-card p { color: var(--text-muted); font-size: 0.93rem; }
+
+    /* ===== SHOWCASE ===== */
+    .showcase-section {
+      padding: 80px 24px;
+      background: var(--bg-secondary);
+    }
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 48px;
+      max-width: 1000px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .showcase-item {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 1;
+      position: relative;
+      cursor: pointer;
+    }
+    .showcase-item:first-child { grid-row: span 2; aspect-ratio: auto; }
+    .showcase-color {
+      width: 100%; height: 100%;
+      min-height: 160px;
+      display: flex; align-items: flex-end;
+      padding: 16px;
+      transition: transform 0.3s ease;
+      background-size: cover !important;
+      background-position: center !important;
+    }
+    .showcase-color::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 60%);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+    .showcase-label {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      color: white;
+      font-weight: 600;
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.5);
+    }
+    .showcase-cta { text-align: center; margin-top: 40px; }
+
+    /* ===== STATS ===== */
+    .stats-strip {
+      background: var(--gradient-hero);
+      padding: 48px 24px;
+      color: white;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .stats-num {
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .stats-label { font-size: 0.88rem; opacity: 0.85; margin-top: 6px; }
+
+    @media(max-width:768px){
+      .hero-header { padding: 16px; }
+      .showcase-grid { grid-template-columns: 1fr 1fr; }
+      .showcase-item:first-child { grid-row: span 1; }
+      .stats-grid { grid-template-columns: 1fr; gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER OVERLAY -->
+<header class="hero-header">
+  <div class="logo">
+    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" x2="18" y1="17" y2="17"/></svg>
+    CuisineCanvas
+  </div>
+  <nav>
+    <a href="pages/about.html" class="btn-white-ghost">About Us</a>
+    <a href="pages/login.html" class="btn-white-ghost">Login</a>
+    <a href="pages/signup.html" class="btn btn-primary">Sign Up</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      Culinary Community
+    </div>
+    <h1>Discover <em>Amazing</em> Recipes</h1>
+    <p class="hero-desc">Create, share, and explore delicious recipes from around the world. Your culinary journey starts here.</p>
+    <div class="hero-btns">
+      <a href="pages/signup.html" class="btn btn-primary btn-lg">Get Started Free</a>
+      <a href="pages/about.html" class="btn-hero-outline">Learn More</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stats-grid">
+    <div><div class="stats-num">10K+</div><div class="stats-label">Recipes Shared</div></div>
+    <div><div class="stats-num">50K+</div><div class="stats-label">Happy Cooks</div></div>
+    <div><div class="stats-num">200+</div><div class="stats-label">Cuisines</div></div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features-section">
+  <div class="container">
+    <div class="section-title">
+      <h2>Why Choose CuisineCanvas?</h2>
+      <p>Everything you need to discover, create, and share amazing recipes</p>
+    </div>
+    <div class="grid-3">
+      <div class="feature-card">
+        <div class="feature-icon orange">
+          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        </div>
+        <h3>Vast Recipe Collection</h3>
+        <p>Access thousands of recipes for every diet and occasion, from quick weeknight dinners to elaborate feasts.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon green">
+          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Community Driven</h3>
+        <p>Share your recipes and discover favorites from fellow food lovers around the world.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon gold">
+          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <h3>Personalized Experience</h3>
+        <p>Filter by dietary preferences and save your favourite recipes to your personal collection.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOWCASE -->
+<section class="showcase-section">
+  <div class="container">
+    <div class="section-title">
+      <h2>Featured Recipes</h2>
+      <p>Explore some of our most popular and delicious recipes</p>
+    </div>
+    <!-- recipe-cards.jpg full banner -->
+    <div style="position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--shadow-lg);margin-top:28px">
+      <img src="assets/recipe-cards.jpg" alt="Featured recipes" style="width:100%;height:340px;object-fit:cover;display:block;"/>
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.6) 0%,transparent 60%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:32px">
+        <a href="pages/signup.html" class="btn btn-primary btn-lg">Explore All Recipes</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-logo">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" x2="18" y1="17" y2="17"/></svg>
+    CuisineCanvas
+  </div>
+  <p style="font-size:0.88rem;">Your ultimate destination for culinary inspiration and recipe sharing</p>
+  <div class="footer-links">
+    <a href="pages/about.html">About Us</a>
+    <a href="pages/signup.html">Join Us</a>
+    <a href="pages/login.html">Login</a>
+  </div>
+</footer>
+
+<div id="toast-container"></div>
+<script src="js/utils.js"></script>
+</body>
+</html>

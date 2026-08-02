@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us — CuisineCanvas</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    .about-hero {
+      padding: 80px 24px;
+      text-align: center;
+      background: linear-gradient(180deg, var(--bg) 0%, var(--bg-secondary) 100%);
+    }
+    .about-hero h1 { margin-bottom: 16px; }
+    .about-hero p { color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+    .mission-section { padding: 72px 24px; }
+    .mission-card {
+      text-align: center;
+      padding: 40px 28px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .mission-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+    .mission-icon {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 2rem;
+    }
+    .mission-card h3 { margin-bottom: 12px; }
+    .mission-card p { color: var(--text-muted); font-size: 0.93rem; line-height: 1.7; }
+
+    .story-section {
+      padding: 80px 24px;
+      background: var(--bg-secondary);
+    }
+    .story-content {
+      max-width: 680px; margin: 0 auto;
+    }
+    .story-content p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.85;
+      margin-bottom: 20px;
+    }
+
+    .cta-section {
+      padding: 80px 24px;
+      background: linear-gradient(135deg, #e8602c, #f2845a);
+      text-align: center;
+      color: white;
+    }
+    .cta-section h2 { margin-bottom: 12px; }
+    .cta-section p { opacity: 0.88; margin-bottom: 32px; font-size: 1.05rem; }
+    .btn-cta-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 32px;
+      background: rgba(255,255,255,0.15);
+      color: white;
+      border: 2px solid rgba(255,255,255,0.6);
+      border-radius: var(--radius);
+      font-size: 1rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    .btn-cta-outline:hover { background: white; color: var(--primary); }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="back-link">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+      Back to Home
+    </a>
+    <div class="logo">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" x2="18" y1="17" y2="17"/></svg>
+      CuisineCanvas
+    </div>
+    <a href="signup.html" class="btn btn-primary">Sign Up</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="about-hero">
+  <h1>About CuisineCanvas</h1>
+  <p>We're passionate about bringing people together through food. Our platform makes it easy to discover, create, and share recipes that inspire culinary adventures.</p>
+</section>
+
+<!-- MISSION -->
+<section class="mission-section">
+  <div class="container">
+    <div class="grid-3">
+      <div class="mission-card">
+        <div class="mission-icon" style="background:rgba(232,96,44,0.1);color:var(--primary);">
+          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        </div>
+        <h3>Our Mission</h3>
+        <p>To make cooking accessible, enjoyable, and inspiring for everyone, regardless of skill level or dietary preferences.</p>
+      </div>
+      <div class="mission-card">
+        <div class="mission-icon" style="background:rgba(58,155,92,0.1);color:var(--accent);">
+          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Community First</h3>
+        <p>We believe the best recipes come from real people sharing their passion for food with others who love to cook.</p>
+      </div>
+      <div class="mission-card">
+        <div class="mission-icon" style="background:rgba(240,180,41,0.1);color:var(--warning);">
+          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        </div>
+        <h3>Innovation</h3>
+        <p>We continuously improve our platform with features that make recipe discovery and meal planning effortless.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story-section">
+  <div class="container">
+    <div class="section-title"><h2>Our Story</h2></div>
+    <div class="story-content">
+      <p>CuisineCanvas was born from a simple idea: cooking should be fun, not stressful. Our founders, passionate home cooks themselves, noticed how difficult it could be to find reliable recipes that matched specific dietary needs and preferences.</p>
+      <p>We created a platform where food enthusiasts could not only discover amazing recipes but also share their own culinary creations with a community that truly appreciates good food. From quick weeknight dinners to elaborate holiday feasts, we believe every recipe has a story worth sharing.</p>
+      <p>Today, CuisineCanvas serves thousands of home cooks, professional chefs, and food bloggers who use our platform to explore new flavours, perfect their techniques, and connect with fellow food lovers around the world.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container-sm">
+    <h2>Ready to Start Cooking?</h2>
+    <p>Join our community of food lovers and discover your next favourite recipe today.</p>
+    <a href="signup.html" class="btn-cta-outline">Join CuisineCanvas</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-logo">
+    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" x2="18" y1="17" y2="17"/></svg>
+    CuisineCanvas
+  </div>
+  <div class="footer-links">
+    <a href="about.html">About</a>
+    <a href="signup.html">Sign Up</a>
+  </div>
+</footer>
+
+<div id="toast-container"></div>
+<script src="../js/utils.js"></script>
+</body>
+</html>

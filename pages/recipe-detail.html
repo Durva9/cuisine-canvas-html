@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Recipe Detail — CuisineCanvas</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    .page-main { max-width: 1100px; margin: 0 auto; padding: 32px 24px 60px; }
+    .recipe-top {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+      background: var(--bg-card); border-radius: var(--radius-lg);
+      border: 1px solid var(--border); padding: 28px; margin-bottom: 28px;
+    }
+    .recipe-img-placeholder {
+      border-radius: var(--radius); height: 320px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 1.1rem; color: rgba(255,255,255,0.8);
+    }
+    .recipe-info-side { display: flex; flex-direction: column; gap: 16px; }
+    .recipe-title-lg { font-family: var(--font-display); font-size: 1.8rem; line-height: 1.2; }
+    .recipe-desc { color: var(--text-muted); font-size: 0.97rem; line-height: 1.7; }
+    .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .meta-item { display: flex; align-items: center; gap: 10px; }
+    .meta-item svg { color: var(--text-muted); flex-shrink: 0; }
+    .meta-item .meta-val { font-weight: 600; font-size: 0.97rem; }
+    .meta-item .meta-lbl { font-size: 0.78rem; color: var(--text-muted); }
+    .rating-row { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; font-weight: 600; }
+    .rating-row svg { color: var(--warning); }
+    .fav-btn-lg { display: flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: var(--radius); border: 1.5px solid var(--border); background: transparent; cursor: pointer; font-family: var(--font-body); font-size: 0.9rem; font-weight: 500; transition: var(--transition); color: var(--text); }
+    .fav-btn-lg:hover, .fav-btn-lg.active { border-color: #ef4444; color: #ef4444; background: rgba(239,68,68,0.06); }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 28px; }
+    .ing-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .ing-header h3 { font-family: var(--font-display); font-size: 1.15rem; }
+    .step-item { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .step-item:last-child { border-bottom: none; }
+    .step-item p { font-size: 0.93rem; line-height: 1.65; padding-top: 2px; }
+    .review-form { background: var(--bg-secondary); border-radius: var(--radius); padding: 20px; margin-bottom: 24px; }
+    .review-form h4 { margin-bottom: 14px; font-weight: 600; }
+    .review-item { padding: 16px 0; border-bottom: 1px solid var(--border); }
+    .review-item:last-child { border-bottom: none; }
+    .review-user { font-weight: 600; font-size: 0.92rem; }
+    .review-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .review-date { font-size: 0.8rem; color: var(--text-muted); }
+    .review-text { font-size: 0.9rem; color: var(--text-muted); }
+    .stars-display { display: flex; gap: 2px; font-size: 0.85rem; color: var(--warning); }
+    @media(max-width:768px){
+      .recipe-top { grid-template-columns: 1fr; }
+      .two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="home.html" class="back-link">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+      <span id="headerTitle" class="text-primary" style="font-family:var(--font-display);font-weight:600;font-size:1.1rem"></span>
+    </a>
+    <div></div>
+    <div></div>
+  </div>
+</header>
+
+<main class="page-main">
+  <div id="recipeContent"></div>
+</main>
+
+<div id="toast-container"></div>
+<script src="../js/utils.js"></script>
+<script>
+  const params = new URLSearchParams(location.search);
+  const id = parseInt(params.get('id')) || 1;
+
+  const DETAIL = {
+    id: 1, title: "Creamy Pasta Carbonara", img: "pasta-carbonara.jpg",
+    description: "A classic Italian pasta dish with eggs, cheese, pancetta, and black pepper. Simple ingredients come together to create a rich and satisfying meal.",
+    cookTime: "25 min", servings: 4, tags: ["Non-Vegetarian", "Italian"], rating: 4.8, totalReviews: 124,
+    ingredients: ["400g spaghetti pasta","200g pancetta or bacon, diced","4 large eggs","100g Parmesan cheese, grated","2 cloves garlic, minced","Fresh black pepper","Salt to taste","2 tbsp olive oil"],
+    instructions: ["Bring a large pot of salted water to boil and cook spaghetti until al dente.","Heat olive oil in a large skillet. Add pancetta and cook until crispy, about 5-7 minutes.","Add minced garlic and cook for another minute until fragrant.","Whisk together eggs, grated Parmesan, and a generous amount of black pepper.","Drain pasta, reserving 1 cup of pasta water. Add hot pasta to the skillet.","Remove from heat and stir in the egg mixture, adding pasta water to create a creamy sauce.","Serve immediately with extra Parmesan and black pepper."],
+    reviews: [{id:1,user:"Maria K.",rating:5,comment:"Perfect recipe! The carbonara turned out creamy and delicious.",date:"2 days ago"},{id:2,user:"John D.",rating:4,comment:"Great instructions, very easy to follow. Will make again!",date:"1 week ago"}]
+  };
+
+  const recipe = DETAIL;
+  document.getElementById('headerTitle').textContent = recipe.title;
+  document.title = recipe.title + ' — CuisineCanvas';
+
+  let favs = Storage.get('favorites', []);
+  let isFav = favs.includes(recipe.id);
+  let currentRating = 0;
+
+  function toggleFavDetail() {
+    favs = Storage.get('favorites', []);
+    const i = favs.indexOf(recipe.id);
+    if (i === -1) { favs.push(recipe.id); isFav = true; }
+    else { favs.splice(i, 1); isFav = false; }
+    Storage.set('favorites', favs);
+    renderFavBtn();
+    showToast(isFav ? 'Added to favorites' : 'Removed from favorites', '', isFav ? 'success' : 'error');
+  }
+
+  function renderFavBtn() {
+    const btn = document.getElementById('favBtn');
+    if (!btn) return;
+    btn.className = `fav-btn-lg ${isFav ? 'active' : ''}`;
+    btn.innerHTML = `
+      ${isFav ? '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>' : '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>'}
+      ${isFav ? 'Saved' : 'Save Recipe'}`;
+  }
+
+  function setRating(val) {
+    currentRating = val;
+    document.querySelectorAll('.star').forEach((s, i) => s.classList.toggle('active', i < val));
+  }
+
+  function orderMissing() {
+    const checks = document.querySelectorAll('#ingList input[type=checkbox]');
+    const missing = [...checks].filter(c => !c.checked).length;
+    if (missing === 0) showToast('All ingredients checked!', 'You have everything you need!', 'success');
+    else showToast('Redirecting to ONDC', `Ordering ${missing} missing ingredient${missing > 1 ? 's' : ''}`, 'success');
+  }
+
+  function submitReview(e) {
+    e.preventDefault();
+    const text = document.getElementById('reviewText').value.trim();
+    if (!text || currentRating === 0) {
+      showToast('Please add a rating and review', '', 'error'); return;
+    }
+    showToast('Review submitted!', 'Thank you for your feedback!', 'success');
+    document.getElementById('reviewText').value = '';
+    setRating(0);
+  }
+
+  // Render
+  document.getElementById('recipeContent').innerHTML = `
+    <div class="recipe-top">
+      <div>
+        <img src="../assets/${recipe.img}" alt="${recipe.title}" style="width:100%;height:320px;object-fit:cover;border-radius:var(--radius);" onerror="this.outerHTML='<div style=\'height:320px;background:linear-gradient(135deg,#c44d1f,#f2845a);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);color:white;font-size:1.2rem;\'>${recipe.title}</div>'"/>
+      </div>
+      <div class="recipe-info-side">
+        <h1 class="recipe-title-lg">${recipe.title}</h1>
+        <p class="recipe-desc">${recipe.description}</p>
+        <div class="recipe-tags">${recipe.tags.map(t=>`<span class="badge-static">${t}</span>`).join('')}</div>
+        <div class="meta-grid">
+          <div class="meta-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <div><div class="meta-lbl">Total Time</div><div class="meta-val">${recipe.cookTime}</div></div>
+          </div>
+          <div class="meta-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            <div><div class="meta-lbl">Servings</div><div class="meta-val">${recipe.servings}</div></div>
+          </div>
+        </div>
+        <div class="rating-row">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          ${recipe.rating} <span style="color:var(--text-muted);font-weight:400;font-size:0.88rem">(${recipe.totalReviews} reviews)</span>
+        </div>
+        <button id="favBtn" class="fav-btn-lg" onclick="toggleFavDetail()"></button>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <!-- Ingredients -->
+      <div class="card">
+        <div class="card-body">
+          <div class="ing-header">
+            <h3>Ingredients</h3>
+            <button class="btn btn-accent btn-sm" onclick="orderMissing()">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+              Order Missing
+            </button>
+          </div>
+          <div id="ingList">
+            ${recipe.ingredients.map((ing, i) => `
+              <div class="check-item" id="check-${i}">
+                <input type="checkbox" id="ing-${i}" onchange="toggleCheck(${i})"/>
+                <label for="ing-${i}">${ing}</label>
+              </div>`).join('')}
+          </div>
+        </div>
+      </div>
+
+      <!-- Instructions -->
+      <div class="card">
+        <div class="card-body">
+          <h3 style="font-family:var(--font-display);font-size:1.15rem;margin-bottom:16px">Instructions</h3>
+          ${recipe.instructions.map((step, i) => `
+            <div class="step-item">
+              <div class="step-circle">${i+1}</div>
+              <p>${step}</p>
+            </div>`).join('')}
+        </div>
+      </div>
+    </div>
+
+    <!-- Reviews -->
+    <div class="card">
+      <div class="card-body">
+        <h3 style="font-family:var(--font-display);font-size:1.15rem;margin-bottom:20px">Reviews (${recipe.totalReviews})</h3>
+        <form class="review-form" onsubmit="submitReview(event)">
+          <h4>Add Your Review</h4>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+            <span style="font-size:0.88rem;font-weight:500">Rating:</span>
+            <div class="star-row">
+              ${[1,2,3,4,5].map(s=>`<span class="star" onclick="setRating(${s})">★</span>`).join('')}
+            </div>
+          </div>
+          <textarea id="reviewText" class="form-textarea" rows="3" placeholder="Share your experience with this recipe..." style="margin-bottom:12px"></textarea>
+          <button type="submit" class="btn btn-primary btn-sm">Submit Review</button>
+        </form>
+        <div id="reviewsList">
+          ${recipe.reviews.map(r => `
+            <div class="review-item">
+              <div class="review-meta">
+                <div>
+                  <div class="review-user">${r.user}</div>
+                  <div class="stars-display">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div>
+                </div>
+                <span class="review-date">${r.date}</span>
+              </div>
+              <p class="review-text">${r.comment}</p>
+            </div>`).join('')}
+        </div>
+      </div>
+    </div>`;
+
+  renderFavBtn();
+
+  function toggleCheck(i) {
+    const item = document.getElementById(`check-${i}`);
+    item.classList.toggle('checked', document.getElementById(`ing-${i}`).checked);
+  }
+</script>
+</body>
+</html>

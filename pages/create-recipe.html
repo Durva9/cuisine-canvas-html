@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Create Recipe — CuisineCanvas</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    .page-main { max-width: 760px; margin: 0 auto; padding: 32px 24px 60px; }
+    .section-card { margin-bottom: 24px; }
+    .section-card .card-header { padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+    .section-card .card-header h3 { font-family: var(--font-display); font-size: 1.15rem; }
+    .ingredient-row, .step-row { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+    .ingredient-row input, .step-row textarea { flex: 1; }
+    .remove-btn { padding: 9px; border-radius: var(--radius); border: 1.5px solid var(--border); background: transparent; cursor: pointer; color: var(--text-muted); transition: var(--transition); flex-shrink: 0; }
+    .remove-btn:hover { border-color: #ef4444; color: #ef4444; background: rgba(239,68,68,0.06); }
+    .add-btn { width: 100%; padding: 11px; border: 2px dashed var(--border); border-radius: var(--radius); background: transparent; cursor: pointer; color: var(--text-muted); font-family: var(--font-body); font-size: 0.9rem; display: flex; align-items: center; justify-content: center; gap: 8px; transition: var(--transition); margin-top: 4px; }
+    .add-btn:hover { border-color: var(--primary); color: var(--primary); background: rgba(232,96,44,0.04); }
+    .tag-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    .form-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 32px; }
+    .grid-2-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media(max-width:600px){ .grid-2-form { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="home.html" class="back-link">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+      Back to Home
+    </a>
+    <div class="logo">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--primary)"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" x2="18" y1="17" y2="17"/></svg>
+      Create Recipe
+    </div>
+    <div></div>
+  </div>
+</header>
+
+<main class="page-main">
+  <form id="createForm" onsubmit="handleCreate(event)">
+
+    <!-- Basic Info -->
+    <div class="card section-card">
+      <div class="card-header"><h3>Recipe Details</h3></div>
+      <div class="card-body" style="padding-top:0">
+        <div class="form-group">
+          <label class="form-label">Recipe Title *</label>
+          <input type="text" id="recipeTitle" class="form-input" placeholder="Enter recipe title" required/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea id="recipeDesc" class="form-textarea" rows="3" placeholder="Brief description of your recipe"></textarea>
+        </div>
+        <div class="grid-2-form">
+          <div class="form-group">
+            <label class="form-label">Cook Time</label>
+            <div class="input-wrapper">
+              <svg class="input-icon-el" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <input type="text" id="cookTime" class="form-input input-icon" placeholder="e.g., 30 min"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Servings</label>
+            <div class="input-wrapper">
+              <svg class="input-icon-el" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <input type="text" id="servings" class="form-input input-icon" placeholder="e.g., 4"/>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Recipe Photo</label>
+          <label for="photoInput" class="upload-area">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+            <p id="photoLabel">Click to upload a photo</p>
+          </label>
+          <input type="file" id="photoInput" accept="image/*" class="hidden" onchange="handlePhoto(this)"/>
+        </div>
+      </div>
+    </div>
+
+    <!-- Diet Tags -->
+    <div class="card section-card">
+      <div class="card-header"><h3>Diet Tags</h3></div>
+      <div class="card-body" style="padding-top:0">
+        <div class="tag-grid" id="dietTagGrid"></div>
+      </div>
+    </div>
+
+    <!-- Ingredients -->
+    <div class="card section-card">
+      <div class="card-header"><h3>Ingredients *</h3></div>
+      <div class="card-body" style="padding-top:0">
+        <div id="ingredientsList"></div>
+        <button type="button" class="add-btn" onclick="addIngredient()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+          Add Ingredient
+        </button>
+      </div>
+    </div>
+
+    <!-- Instructions -->
+    <div class="card section-card">
+      <div class="card-header"><h3>Instructions *</h3></div>
+      <div class="card-body" style="padding-top:0">
+        <div id="stepsList"></div>
+        <button type="button" class="add-btn" onclick="addStep()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+          Add Step
+        </button>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <a href="home.html" class="btn btn-outline">Cancel</a>
+      <button type="submit" class="btn btn-primary">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" x2="18" y1="17" y2="17"/></svg>
+        Create Recipe
+      </button>
+    </div>
+  </form>
+</main>
+
+<div id="toast-container"></div>
+<script src="../js/utils.js"></script>
+<script>
+  let selectedTags = [];
+  let ingredientCount = 0;
+  let stepCount = 0;
+
+  // Diet tags
+  const tagGrid = document.getElementById('dietTagGrid');
+  DIET_FILTERS.forEach(t => {
+    const el = document.createElement('span');
+    el.className = 'badge';
+    el.textContent = t;
+    el.onclick = () => {
+      const i = selectedTags.indexOf(t);
+      if (i === -1) { selectedTags.push(t); el.classList.add('active'); }
+      else { selectedTags.splice(i, 1); el.classList.remove('active'); }
+    };
+    tagGrid.appendChild(el);
+  });
+
+  function addIngredient() {
+    const id = ++ingredientCount;
+    const div = document.createElement('div');
+    div.className = 'ingredient-row';
+    div.id = `ing-${id}`;
+    div.innerHTML = `
+      <input type="text" class="form-input" placeholder="Ingredient ${id}"/>
+      <button type="button" class="remove-btn" onclick="document.getElementById('ing-${id}').remove()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>`;
+    document.getElementById('ingredientsList').appendChild(div);
+  }
+
+  function addStep() {
+    const id = ++stepCount;
+    const div = document.createElement('div');
+    div.className = 'step-row';
+    div.id = `step-${id}`;
+    div.innerHTML = `
+      <div style="display:flex;align-items:flex-start;gap:10px;flex:1">
+        <div class="step-circle" style="margin-top:6px">${id}</div>
+        <textarea class="form-textarea" rows="2" placeholder="Step ${id}" style="flex:1"></textarea>
+      </div>
+      <button type="button" class="remove-btn" style="margin-top:6px" onclick="document.getElementById('step-${id}').remove()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>`;
+    document.getElementById('stepsList').appendChild(div);
+  }
+
+  function handlePhoto(input) {
+    if (input.files?.[0]) {
+      document.getElementById('photoLabel').textContent = input.files[0].name;
+    }
+  }
+
+  function handleCreate(e) {
+    e.preventDefault();
+    const title = document.getElementById('recipeTitle').value.trim();
+    const ings = [...document.querySelectorAll('#ingredientsList input')].filter(i => i.value.trim());
+    const steps = [...document.querySelectorAll('#stepsList textarea')].filter(t => t.value.trim());
+    if (!title || ings.length === 0 || steps.length === 0) {
+      showToast('Missing fields', 'Please fill in title, at least one ingredient and step', 'error');
+      return;
+    }
+    showToast('Recipe created!', 'Your recipe has been added to the collection.', 'success');
+    setTimeout(() => window.location.href = 'home.html', 1600);
+  }
+
+  // Init one ingredient and one step
+  addIngredient();
+  addStep();
+</script>
+</body>
+</html>

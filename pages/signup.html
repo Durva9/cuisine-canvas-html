@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up — CuisineCanvas</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    body { background: linear-gradient(135deg, #faf8f4 0%, #f4ede0 100%); min-height: 100vh; display: flex; flex-direction: column; }
+    .auth-page { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 24px; }
+    .auth-card { width: 100%; max-width: 440px; }
+    .auth-header { text-align: center; padding: 32px 32px 0; }
+    .auth-header .logo { justify-content: center; margin-bottom: 20px; font-size: 1.5rem; }
+    .auth-header h2 { margin-bottom: 6px; }
+    .auth-header p { color: var(--text-muted); font-size: 0.93rem; }
+    .auth-body { padding: 28px 32px 32px; }
+    .auth-footer-text { text-align: center; margin-top: 20px; font-size: 0.9rem; color: var(--text-muted); }
+    .auth-footer-text a { color: var(--primary); font-weight: 600; }
+    .auth-footer-text a:hover { text-decoration: underline; }
+    .back-top { display: flex; align-items: center; gap: 7px; color: var(--text-muted); font-size: 0.88rem; margin-bottom: 24px; transition: var(--transition); }
+    .back-top:hover { color: var(--text); }
+    .divider { text-align: center; color: var(--text-muted); font-size: 0.82rem; margin: 20px 0; position: relative; }
+    .divider::before, .divider::after { content: ''; position: absolute; top: 50%; width: 40%; height: 1px; background: var(--border); }
+    .divider::before { left: 0; }
+    .divider::after { right: 0; }
+  </style>
+</head>
+<body>
+
+<div class="auth-page">
+  <div>
+    <a href="../index.html" class="back-top">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+      Back to Home
+    </a>
+    <div class="card auth-card">
+      <div class="auth-header">
+        <div class="logo">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--primary)"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" x2="18" y1="17" y2="17"/></svg>
+          CuisineCanvas
+        </div>
+        <h2>Create Account</h2>
+        <p>Join our culinary community</p>
+      </div>
+      <div class="auth-body">
+        <form id="signupForm" onsubmit="handleSignup(event)">
+          <div class="form-group">
+            <label class="form-label" for="name">Full Name</label>
+            <div class="input-wrapper">
+              <svg class="input-icon-el" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <input type="text" id="name" class="form-input input-icon" placeholder="Enter your full name" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Email</label>
+            <div class="input-wrapper">
+              <svg class="input-icon-el" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <input type="email" id="email" class="form-input input-icon" placeholder="Enter your email" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <div class="input-wrapper">
+              <svg class="input-icon-el" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <input type="password" id="password" class="form-input input-icon" placeholder="Create a password" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="confirmPassword">Confirm Password</label>
+            <div class="input-wrapper">
+              <svg class="input-icon-el" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <input type="password" id="confirmPassword" class="form-input input-icon" placeholder="Confirm your password" required/>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg w-full" style="justify-content:center;margin-top:8px">
+            Create Account
+          </button>
+        </form>
+        <div class="auth-footer-text">
+          Already have an account? <a href="login.html">Sign in</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="../js/utils.js"></script>
+<script>
+  function handleSignup(e) {
+    e.preventDefault();
+    const pw = document.getElementById('password').value;
+    const cpw = document.getElementById('confirmPassword').value;
+    if (pw !== cpw) {
+      showToast('Passwords do not match', 'Please check your password', 'error');
+      return;
+    }
+    showToast('Account created!', 'Redirecting to login...', 'success');
+    setTimeout(() => window.location.href = 'login.html', 1600);
+  }
+</script>
+</body>
+</html>

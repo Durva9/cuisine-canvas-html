@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Profile — CuisineCanvas</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    .page-main { max-width: 640px; margin: 0 auto; padding: 32px 24px 60px; }
+    .profile-avatar {
+      width: 96px; height: 96px;
+      background: var(--gradient-hero);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px;
+      color: white;
+    }
+    .profile-header { text-align: center; padding: 28px 28px 0; }
+    .profile-header h2 { margin-bottom: 4px; }
+    .profile-header p { color: var(--text-muted); font-size: 0.9rem; }
+    .profile-body { padding: 24px 28px 28px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 24px; }
+    @media(max-width:520px){ .form-row { grid-template-columns: 1fr; } .stats-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="settings.html" class="back-link">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+      Back to Settings
+    </a>
+    <div class="logo">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--primary)"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Profile
+    </div>
+    <div></div>
+  </div>
+</header>
+
+<main class="page-main">
+  <div class="card">
+    <div class="profile-header">
+      <div class="profile-avatar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <h2>My Profile</h2>
+      <p>Manage your personal information</p>
+    </div>
+    <div class="profile-body">
+      <form id="profileForm" onsubmit="saveProfile(event)">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" id="profileName" class="form-input" value="John Doe" required/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" id="profileEmail" class="form-input" value="john.doe@example.com" required/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Sex</label>
+            <select id="profileSex" class="form-select">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+              <option value="prefer-not-to-say">Prefer not to say</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Birth Year</label>
+            <select id="profileYear" class="form-select"></select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <a href="settings.html" class="btn btn-outline">Cancel</a>
+          <button type="submit" class="btn btn-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg>
+            Save Profile
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="card"><div class="stat-card"><div class="stat-number text-primary">12</div><div class="stat-label">Recipes Created</div></div></div>
+    <div class="card"><div class="stat-card"><div class="stat-number text-accent">48</div><div class="stat-label">Favorites</div></div></div>
+    <div class="card"><div class="stat-card"><div class="stat-number text-warning">4.8</div><div class="stat-label">Avg Rating</div></div></div>
+  </div>
+</main>
+
+<div id="toast-container"></div>
+<script src="../js/utils.js"></script>
+<script>
+  // Fill birth year dropdown
+  const yearSel = document.getElementById('profileYear');
+  const curYear = new Date().getFullYear();
+  for (let y = curYear - 16; y >= curYear - 95; y--) {
+    const opt = document.createElement('option');
+    opt.value = y; opt.textContent = y;
+    if (y === 1990) opt.selected = true;
+    yearSel.appendChild(opt);
+  }
+
+  function saveProfile(e) {
+    e.preventDefault();
+    showToast('Profile updated!', 'Your information has been saved.', 'success');
+  }
+</script>
+</body>
+</html>
